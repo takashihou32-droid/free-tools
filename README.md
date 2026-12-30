@@ -10,3 +10,4 @@ Single-file HTML tools. Open in a browser, no install.
 ## Links / リンク
 
 - note: https://note.com/bold_tucan2026
+- YouTube: https://www.youtube.com/@%E4%BC%8A%E9%94%94%E7%94%B7%E3%81%A0
