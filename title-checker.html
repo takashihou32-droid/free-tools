@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Title Checker / タイトルチェッカー</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.7}textarea{width:100%;font-size:18px;padding:12px;box-sizing:border-box}.ok{color:#0a7d2c}.ng{color:#c00}button{font-size:18px;padding:10px 20px}</style></head>
+<body>
+<h1>Title Checker / タイトルチェッカー</h1>
+<p>note記事タイトルの日英合計文字数を数えます。99文字以内が目安です。<br>Counts Japanese + English title length. Aim for 99 characters or fewer.</p>
+<textarea id="t" rows="3" placeholder="タイトル / Title"></textarea>
+<p><button onclick="check()">Check / 確認</button></p>
+<p id="r" style="font-size:20px"></p>
+<script>
+function check(){const v=document.getElementById('t').value.trim();const n=[...v].length;const r=document.getElementById('r');
+r.textContent=n+' characters / '+n+'文字 '+(n<=99?'OK':'Too long / 長すぎます。英語部分を短くしてください。');
+r.className=n<=99?'ok':'ng';}
+</script>
+</body></html>

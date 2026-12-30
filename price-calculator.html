@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Calculator / 価格計算</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.8;font-size:18px}input{font-size:18px;padding:8px;width:160px}button{font-size:18px;padding:10px 20px}</style></head>
+<body>
+<h1>Price Calculator / 価格計算</h1>
+<p>Price (JPY) / 価格（円） <input id="p" type="number" value="1480"></p>
+<p>Fee % / 手数料% <input id="f" type="number" value="15"></p>
+<p>Sales / 販売数 <input id="n" type="number" value="10"></p>
+<p><button onclick="calc()">Calculate / 計算</button></p>
+<p id="r"></p>
+<script>
+function calc(){const p=+document.getElementById('p').value,f=+document.getElementById('f').value,n=+document.getElementById('n').value;const net=p*(1-f/100);
+document.getElementById('r').textContent='Per sale / 1件あたり: '+Math.round(net)+' JPY / 円　Total / 合計: '+Math.round(net*n)+' JPY / 円';}
+</script>
+</body></html>

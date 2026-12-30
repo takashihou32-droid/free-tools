@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilingual Checker / 日英併記チェッカー</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.7}textarea{width:100%;font-size:16px;padding:12px;box-sizing:border-box}button{font-size:18px;padding:10px 20px}</style></head>
+<body>
+<h1>Bilingual Checker / 日英併記チェッカー</h1>
+<p>本文を貼ると、日本語と英語の割合を数えます。片方だけの行も拾います。<br>Paste text to count Japanese vs English and find one-language lines.</p>
+<textarea id="t" rows="12"></textarea>
+<p><button onclick="check()">Check / 確認</button></p>
+<pre id="r" style="white-space:pre-wrap;font-size:16px"></pre>
+<script>
+function check(){const v=document.getElementById('t').value;const ja=(v.match(/[\u3040-\u30ff\u4e00-\u9fff]/g)||[]).length;const en=(v.match(/[A-Za-z]/g)||[]).length;
+const lines=v.split(/\n/).filter(s=>s.trim());const jaOnly=lines.filter(s=>/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)&&!/[A-Za-z]{3,}/.test(s));const enOnly=lines.filter(s=>/[A-Za-z]{3,}/.test(s)&&!/[\u3040-\u30ff\u4e00-\u9fff]/.test(s));
+document.getElementById('r').textContent='Japanese chars / 日本語: '+ja+'\nEnglish letters / 英語: '+en+'\nJapanese-only lines / 日本語だけの行: '+jaOnly.length+'\nEnglish-only lines / 英語だけの行: '+enOnly.length+'\n\n'+jaOnly.slice(0,10).join('\n');}
+</script>
+</body></html>
