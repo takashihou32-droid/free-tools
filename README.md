@@ -6,6 +6,7 @@ Single-file HTML tools. Open in a browser, no install.
 - `title-checker.html` — Title length checker / タイトル文字数チェッカー
 - `bilingual-checker.html` — Japanese/English checker / 日英併記チェッカー
 - `price-calculator.html` — Price calculator / 価格計算
+- `tag-checker.html` — Tag checker / タグチェッカー
 
 ## Links / リンク
 

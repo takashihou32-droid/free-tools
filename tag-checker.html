@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag Checker / タグチェッカー</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.7;font-size:18px}textarea{width:100%;font-size:18px;padding:12px;box-sizing:border-box}button{font-size:18px;padding:10px 20px}.ok{color:#0a7d2c}.ng{color:#c00}</style></head>
+<body>
+<h1>Tag Checker / タグチェッカー</h1>
+<p>note記事のタグを1行に1つ貼ると、日本語タグと英語タグの数を数えます。目安は日本語3つ＋英語2つです。重複も拾います。<br>Paste one tag per line. It counts Japanese and English tags (aim: 3 Japanese + 2 English) and flags duplicates.</p>
+<textarea id="t" rows="8" placeholder="副業&#10;フリーランス&#10;確定申告&#10;freelance&#10;tax"></textarea>
+<p><button onclick="check()">Check / 確認</button></p>
+<pre id="r" style="white-space:pre-wrap;font-size:18px"></pre>
+<script>
+function check(){const lines=document.getElementById('t').value.split(/\n/).map(s=>s.trim().replace(/^#/,'')).filter(Boolean);
+const ja=lines.filter(s=>/[぀-ヿ一-鿿]/.test(s));
+const en=lines.filter(s=>!/[぀-ヿ一-鿿]/.test(s)&&/[A-Za-z]/.test(s));
+const seen={},dups=[];lines.forEach(s=>{const k=s.toLowerCase();if(seen[k]&&!dups.includes(s))dups.push(s);seen[k]=1;});
+const ok=ja.length===3&&en.length===2&&dups.length===0;
+const r=document.getElementById('r');
+r.textContent='Japanese tags / 日本語タグ: '+ja.length+' (aim 3 / 目安3)\nEnglish tags / 英語タグ: '+en.length+' (aim 2 / 目安2)\nDuplicates / 重複: '+(dups.length?dups.join(', '):'none / なし')+'\n'+(ok?'OK':'Fix the mix / 組み合わせを直してください');
+r.className=ok?'ok':'ng';}
+</script>
+</body></html>
